@@ -11,6 +11,7 @@ import { Skeleton } from '../components/Skeleton/Skeleton'
 import { secondaryBtnClass } from '../components/forms/FormField'
 import { ArrowLeftIcon, ChevronDownIcon, InstagramIcon, MailIcon, SearchIcon, WhatsAppIcon } from '../components/icons'
 import { formatCurrency, formatFechaHora } from '../lib/format'
+import { respuestasOrdenadas } from '../lib/formularioPreguntas'
 import { instagramLink, waLink } from '../lib/links'
 import { completarContactoDesdeFormulario } from '../lib/formularioContacto'
 import { normalizeSearch } from '../lib/text'
@@ -207,7 +208,7 @@ export function PacienteDetalle() {
               </button>
               {expanded && (
                 <dl className="mt-3 flex flex-col gap-2 border-t border-border pt-3">
-                  {Object.entries(f.respuestas).map(([pregunta, respuesta]) => (
+                  {respuestasOrdenadas(f.respuestas).map(([pregunta, respuesta]) => (
                     <div key={pregunta}>
                       <dt className="text-xs font-medium text-ink-muted">{pregunta}</dt>
                       <dd className="whitespace-pre-wrap text-sm text-ink">{respuesta || '—'}</dd>

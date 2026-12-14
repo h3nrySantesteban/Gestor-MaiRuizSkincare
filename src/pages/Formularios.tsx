@@ -8,6 +8,7 @@ import { Skeleton } from '../components/Skeleton/Skeleton'
 import { primaryBtnClass } from '../components/forms/FormField'
 import { ArrowUpRightIcon, ChevronDownIcon } from '../components/icons'
 import { formatFechaHora } from '../lib/format'
+import { respuestasOrdenadas } from '../lib/formularioPreguntas'
 import { completarContactoDesdeFormulario, contactoDesdeFormulario } from '../lib/formularioContacto'
 import { normalizeSearch } from '../lib/text'
 import type { RespuestaFormulario } from '../types/respuestaFormulario'
@@ -268,7 +269,7 @@ export function Formularios() {
                   )}
 
                   <dl className="flex flex-col gap-2">
-                    {Object.entries(r.respuestas).map(([pregunta, respuesta]) => (
+                    {respuestasOrdenadas(r.respuestas).map(([pregunta, respuesta]) => (
                       <div key={pregunta}>
                         <dt className="text-xs font-medium text-ink-muted">{pregunta}</dt>
                         <dd className="whitespace-pre-wrap text-sm text-ink">{respuesta || '—'}</dd>
